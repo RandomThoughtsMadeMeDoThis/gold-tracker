@@ -18,6 +18,9 @@ Check your internet and tap **Update rates** again. One of the free price servic
 **The yellow boxes are empty. Why?**
 You are probably seeing a file preview. Open the website link in Safari or Chrome.
 
+**Whose opinion is the market signal?**
+Nobody's. It is an automatic word count of recent headlines.
+
 **Are my typed rates shared with others?**
 No. They are saved only in your own browser.
 
