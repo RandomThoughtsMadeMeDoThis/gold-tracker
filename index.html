@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gold tracker - Mumbai and Sydney</title>
+<style>
+:root{color-scheme:light;--bg:#f3f5f4;--card:#fff;--ink:#17231f;--mute:#56655f;--line:#d5ddd9;--gold:#e9bd4a;--goldink:#2b2105}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101816;--card:#18231f;--ink:#e9efec;--mute:#9db0a8;--line:#2e3d37}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:14px;max-width:680px;margin:auto}
+h1{font:700 26px Georgia,serif;margin:4px 0}h2{font:700 20px Georgia,serif;margin:22px 0 8px}
+button{width:100%;padding:14px;font:700 17px system-ui;background:var(--gold);color:var(--goldink);border:0;border-radius:8px;cursor:pointer}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bar{background:var(--gold);color:var(--goldink);border-radius:14px 14px 4px 4px;padding:10px;text-align:center}.bar b{display:block;font-size:clamp(14px,4vw,20px)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:0 12px}summary{padding:12px 0;font-weight:700;cursor:pointer}details>*:last-child{margin-bottom:12px}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+input,select{font:inherit;padding:8px;width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;margin:2px 0 8px}
+small,.m{color:var(--mute)}a{color:inherit}
+</style></head><body>
+<h1>Gold tracker</h1>
+<button id="go">Update rates</button>
+<p class="m" id="status">Showing saved rates of 31 Dec 2026.</p>
+
+<h2>Mumbai, per 10 g</h2>
+<div class="bars" id="bars"></div>
+<details><summary>Type my jeweller’s rate (per 10 g, ₹)</summary>
+<label>24K<input id="j24" type="number" min="0"></label><label>22K<input id="j22" type="number" min="0"></label><label>18K<input id="j18" type="number" min="0"></label>
+<p><small>Leave a box empty to use the estimate.</small></p></details>
+<details open><summary>24K coin price: 5 g and 10 g</summary><div class="wrap" id="coins"></div><p><small>3% GST is worked out on gold plus packing.</small></p></details>
+<details><summary>Value of my gold in India</summary>
+<label>Grams I hold<input id="ig" type="number" min="0" step="any" value="10"></label><label>Purity<select id="ik"><option>24</option><option selected>22</option><option>18</option></select></label><div id="iout"></div></details>
+<details><summary>Past Mumbai rates (₹ per 10 g)</summary><div class="wrap" id="mh"></div></details>
+
+<h2>Sydney, ABC Bullion</h2>
+<div class="wrap" id="syd"></div>
+<p><small>No GST: investment gold of 99.5% purity or more is GST-free in Australia, and you add none when you sell as a private person. Tax on profit (capital gains) can still apply.</small></p>
+<details><summary>Type today’s ABC rates (A$)</summary>
+<label>10 g they sell at<input id="a1" type="number"></label><label>10 g they buy back at<input id="a2" type="number"></label><label>1 oz they sell at<input id="a3" type="number"></label><label>1 oz they buy back at<input id="a4" type="number"></label><label>₹ for A$1<input id="fx" type="number" step="any"></label></details>
+<details><summary>Value of my gold in Sydney</summary>
+<label>Quantity<input id="sq" type="number" min="0" step="any" value="1"></label><label>Unit<select id="su"><option value="oz">Ounces (oz)</option><option value="g">Grams</option></select></label><div class="wrap" id="sout"></div></details>
+<details><summary>Past Sydney market rates</summary><div class="wrap" id="sh"></div><p><small>Approximate world market price in A$, not ABC’s shop price. Compare these rows with each other. ₹ uses the current exchange rate.</small></p></details>
+
+<h2>News that moves gold (31 Dec 2026)</h2>
+<details open><summary>What is happening</summary>
+<p><b>US interest rates.</b> Notes from the US central bank point to more rate rises in 2027, and gold fell to a 5-week low near US$3,520 an ounce. Like a fixed deposit paying more, higher rates make gold (which pays nothing) less attractive. <a href="https://www.mitrade.com/insights/commodity-analysis/gold/hawkish-fomc-minutes-press-gold-lows">Read</a></p>
+<p><b>Strong US dollar and high bond returns</b> are also pushing gold down. <a href="https://www.mitrade.com/insights/commodity-analysis/gold/hawkish-fomc-minutes-press-gold-lows">Read</a></p>
+<p><b>India.</b> Rates fell after a short jump on 28 Dec. <a href="https://www.dynamitenews.com/business/gold-price-today-24k-22k-18k-silver-rate">Read</a></p>
+<p><b>Australia.</b> ABC Bullion notes a big price drop in 2026 but stays positive for the long term. They sell gold, so keep that in mind. <a href="https://www.abcbullion.com/insights/market-updates/a-few-observations-as-christmas-and-a-new-year-approach">Read</a></p></details>
+
+<h2>Buy or sell?</h2>
+<details open><summary>My view on 31 Dec 2026</summary>
+<p><b>Buying: buy in small parts.</b> For example, if you want 30 g, buy 10 g now and the rest over the next two months. The trend is still down, so one big purchase is riskier.</p>
+<p><b>Selling: wait, unless you need the money.</b> Prices are near a recent low.</p>
+<p><b>Sydney small bars:</b> ABC buys a 10 g bar back for about 18% less than it sells it, and 1 oz for about 10% less. Buying and quickly selling would lose money.</p>
+<p><small>General information, not financial advice. This view does not update itself.</small></p></details>
+
+<script>
+const $=i=>document.getElementById(i),OZ=31.1035;
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN'),aud=n=>'A$'+n.toLocaleString('en-AU',{maximumFractionDigits:2,minimumFractionDigits:2});
+const base={24:125290,22:114850,18:93970},abc=[2054.6,1693.9,5833,5268.7];
+let mf=1,sf=1,fx=60.8;
+const ids=['j24','j22','j18','a1','a2','a3','a4','fx','ig','ik','sq','su'];
+const table=(h,r)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
+const rate=k=>+$('j'+k).value||base[k]*mf;
+const ab=i=>+$('a'+(i+1)).value||abc[i]*sf;
+const rs=()=>+$('fx').value||fx;
+const both=a=>aud(a)+'<br><small>'+inr(a*rs())+'</small>';
+function draw(){
+$('bars').innerHTML=[24,22,18].map(k=>'<div class="bar">'+k+'K<b>'+inr(rate(k))+'</b></div>').join('');
+const c=[[5,300],[10,500]].map(([g,p])=>{const v=rate(24)*g/10,t=(v+p)*.03;return[v,p,t,v+p+t]});
+$('coins').innerHTML=table(['Breakdown','5 g coin','10 g coin'],['Gold value','Packing','GST 3%','Total'].map((n,i)=>[n,inr(c[0][i]),inr(c[1][i])]));
+const g=+$('ig').value||0,k=$('ik').value,v=g*rate(k)/10;
+$('iout').innerHTML=table(['Breakdown',''],[['Rate per gram',inr(rate(k)/10)],['Grams',g],['<b>Value today</b>','<b>'+inr(v)+'</b>'],['If buying: GST 3%',inr(v*.03)],['If buying: total',inr(v*1.03)]])+'<p><small>When selling, a jeweller may pay less after purity checks and deductions. No packing or making charges are included here.</small></p>';
+$('syd').innerHTML=table(['Size','ABC sells (you pay)','ABC buys (you get)'],[['10 g',both(ab(0)),both(ab(1))],['1 oz',both(ab(2)),both(ab(3))]]);
+const q=+$('sq').value||0,u=$('su').value,s=u=='oz'?ab(2):ab(0)/10,b=u=='oz'?ab(3):ab(1)/10;
+$('sout').innerHTML=table(['Breakdown','ABC selling price','You get if you sell'],[['Per '+u,both(s),both(b)],['Quantity',q+' '+u,q+' '+u],['GST','None','None'],['<b>Total</b>',both(s*q),both(b*q)]])+'<p><small>Grams use the 10 g bar rate and ounces use the 1 oz bar rate.</small></p>';
+const h=[['Today, 31 Dec',rate(24),rate(22),rate(18)],['Yesterday, 30 Dec',125290,114850,93970],['1 week, 24 Dec',126980,116400,95235],['1 month, 30 Nov',128130,117450,96100]];
+$('mh').innerHTML=table(['When','24K','22K','18K'],h.map(r=>[r[0],...r.slice(1).map(inr)]))+'<p><small>18K for 24 Dec is worked out from the 24K rate. Past rows are fixed published rates.</small></p>';
+$('sh').innerHTML=table(['When','10 g','1 oz'],[['Today, 31 Dec',5436*sf],['Yesterday, 30 Dec',5473],['1 week, 24 Dec',5550],['1 month, 30 Nov (day high)',5585]].map(([n,o])=>[n,both(o/OZ*10),both(o)]));
+}
+async function update(){
+$('status').textContent='Updating...';
+try{
+const get=u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const[x,f]=await Promise.all([get('https://api.gold-api.com/price/XAU'),get('https://open.er-api.com/v6/latest/USD')]);
+const i=x.price*f.rates.INR/OZ*10,a=x.price*f.rates.AUD;
+if(!(i>0&&a>0))throw 0;
+mf=i/106071;sf=a/5436;fx=f.rates.INR/f.rates.AUD;
+$('status').textContent='Live estimate updated '+new Date().toLocaleString('en-IN')+'. Your typed rates still take priority.';
+}catch(e){$('status').textContent='Could not get live prices. Check your internet. Showing the last rates.'}
+draw();
+}
+ids.forEach(i=>{try{const v=localStorage.getItem('gold-'+i);if(v!==null)$(i).value=v}catch(e){}
+$(i).oninput=()=>{try{localStorage.setItem('gold-'+i,$(i).value)}catch(e){}draw()}});
+$('go').onclick=update;draw();update();
+</script></body></html>
