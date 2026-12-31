@@ -43,13 +43,6 @@ small,.m{color:var(--mute)}a{color:inherit}
 <p><b>India.</b> Rates fell after a short jump on 28 Dec. <a href="https://www.dynamitenews.com/business/gold-price-today-24k-22k-18k-silver-rate">Read</a></p>
 <p><b>Australia.</b> ABC Bullion notes a big price drop in 2026 but stays positive for the long term. They sell gold, so keep that in mind. <a href="https://www.abcbullion.com/insights/market-updates/a-few-observations-as-christmas-and-a-new-year-approach">Read</a></p></details>
 
-<h2>Buy or sell?</h2>
-<details open><summary>Automatic market signal</summary>
-<div id="mood"><p>Loading headlines...</p></div>
-<p><b>Sydney small bars:</b> on 31 Dec 2026, ABC’s buying price was about 18% below its selling price for 10 g and about 10% below for 1 oz. Buying and quickly selling would lose money.</p>
-<p><b>Headlines used for this signal</b></p><div id="news"><p>Loading...</p></div>
-<p><small>A computer counts words such as “rises” or “falls” in headlines from the last 3 days. It can be wrong, it is not anyone’s personal opinion and it is not financial advice.</small></p></details>
-
 <script>
 const $=i=>document.getElementById(i),OZ=31.1035;
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN'),aud=n=>'A$'+n.toLocaleString('en-AU',{maximumFractionDigits:2,minimumFractionDigits:2});
@@ -74,22 +67,6 @@ const h=[['Today, 31 Dec',rate(24),rate(22),rate(18)],['Yesterday, 30 Dec',12529
 $('mh').innerHTML=table(['When','24K','22K','18K'],h.map(r=>[r[0],...r.slice(1).map(inr)]))+'<p><small>18K for 24 Dec is worked out from the 24K rate. Past rows are fixed published rates.</small></p>';
 $('sh').innerHTML=table(['When','10 g','1 oz'],[['Today, 31 Dec',5436*sf],['Yesterday, 30 Dec',5473],['1 week, 24 Dec',5550],['1 month, 30 Nov (day high)',5585]].map(([n,o])=>[n,both(o/OZ*10),both(o)]));
 }
-const UP=/\b(rise[sn]?|rising|surge[sd]?|gain(s|ed)?|jump(s|ed)?|rall(y|ies|ied)|climb(s|ed)?|soar(s|ed)?|higher|rebound(s|ed)?)\b/i,
-DOWN=/\b(fall(s|ing|en)?|fell|drop(s|ped)?|slip(s|ped)?|slump(s|ed)?|decline[sd]?|plunge[sd]?|lower|sink(s)?|sank|crash(es|ed)?|tumble[sd]?)\b/i;
-async function news(){
-try{
-const r=await fetch('https://api.gdeltproject.org/api/v2/doc/doc?query='+encodeURIComponent('"gold price" sourcelang:english')+'&mode=artlist&maxrecords=50&timespan=3d&sort=datedesc&format=json');
-if(!r.ok)throw 0;
-const seen=new Set(),list=((await r.json()).articles||[]).filter(n=>{const t=(n.title||'').toLowerCase();if(!/\bgold\b/.test(t)||seen.has(t)||!/^https?:/.test(n.url))return false;seen.add(t);return true});
-if(!list.length)throw 0;
-let up=0,down=0;
-list.forEach(n=>{const u=UP.test(n.title),d=DOWN.test(n.title);if(u&&!d)up++;if(d&&!u)down++});
-const t=up+down;
-const m=t<5?['Not enough news to tell','No clear signal. Check again later.','No clear signal. Check again later.']:up/t>=.6?['Headlines lean up','Avoid rushing in after a rise. If you must buy, buy in small parts.','Compare buying prices. Selling a part may suit you if you need money.']:up/t<=.4?['Headlines lean down','Buy in small parts, because prices may fall further.','Waiting may suit you if you do not need the money.']:['Headlines are mixed','Buy in small parts over a few weeks.','No need to rush. Sell only what you need to.'];
-$('mood').innerHTML='<p><b>'+m[0]+'</b> ('+up+' up, '+down+' down), checked '+new Date().toLocaleString('en-IN')+'</p><p><b>Buying:</b> '+m[1]+'</p><p><b>Selling:</b> '+m[2]+'</p>';
-$('news').replaceChildren(...list.slice(0,6).map(n=>{const p=document.createElement('p'),l=document.createElement('a'),w=document.createElement('small');l.href=n.url;l.textContent=n.title;l.rel='noopener';l.target='_blank';w.textContent=' - '+n.domain;p.append(l,w);return p}));
-}catch(e){$('mood').textContent='The market signal is not available right now. Tap Update rates to try again.';$('news').textContent='Could not load headlines.'}
-}
 async function update(){
 $('status').textContent='Updating...';
 try{
@@ -104,5 +81,5 @@ draw();
 }
 ids.forEach(i=>{try{const v=localStorage.getItem('gold-'+i);if(v!==null)$(i).value=v}catch(e){}
 $(i).oninput=()=>{try{localStorage.setItem('gold-'+i,$(i).value)}catch(e){}draw()}});
-$('go').onclick=()=>{update();news()};draw();update();news();
+$('go').onclick=update;draw();update();
 </script></body></html>
