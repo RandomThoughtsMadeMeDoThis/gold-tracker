@@ -24,7 +24,7 @@ small,.m{color:var(--mute)}a{color:inherit}
 <p><small>Leave a box empty to use the estimate.</small></p></details>
 <details open><summary>24K coin price: 5 g and 10 g</summary><div class="wrap" id="coins"></div><p><small>3% GST is worked out on gold plus packing.</small></p></details>
 <details><summary>Value of my gold in India</summary>
-<label>Grams I hold<input id="ig" type="number" min="0" step="any" value="10"></label><label>Purity<select id="ik"><option>24</option><option selected>22</option><option>18</option></select></label><div id="iout"></div></details>
+<label>Grams I hold<input id="ig" type="number" min="0" step="any" value="10"></label><label>Purity<select id="ik"><option>24</option><option selected>22</option><option>18</option></select></label><label>Jeweller’s buyback rate today (₹ per 10 g, this purity)<input id="br" type="number" min="0"></label><label>Deduction (%), if your jeweller takes one<input id="bd" type="number" min="0" max="100" step="any" placeholder="0"></label><div id="iout"></div></details>
 <details><summary>Past Mumbai rates (₹ per 10 g)</summary><div class="wrap" id="mh"></div></details>
 
 <h2>Sydney, ABC Bullion</h2>
@@ -48,7 +48,7 @@ const $=i=>document.getElementById(i),OZ=31.1035;
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN'),aud=n=>'A$'+n.toLocaleString('en-AU',{maximumFractionDigits:2,minimumFractionDigits:2});
 const base={24:125290,22:114850,18:93970},abc=[2054.6,1693.9,5833,5268.7];
 let mf=1,sf=1,fx=60.8;
-const ids=['j24','j22','j18','a1','a2','a3','a4','fx','ig','ik','sq','su'];
+const ids=['j24','j22','j18','a1','a2','a3','a4','fx','ig','ik','bd','sq','su'];
 const table=(h,r)=>'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>';
 const rate=k=>+$('j'+k).value||base[k]*mf;
 const ab=i=>+$('a'+(i+1)).value||abc[i]*sf;
@@ -58,8 +58,8 @@ function draw(){
 $('bars').innerHTML=[24,22,18].map(k=>'<div class="bar">'+k+'K<b>'+inr(rate(k))+'</b></div>').join('');
 const c=[[5,300],[10,500]].map(([g,p])=>{const v=rate(24)*g/10,t=(v+p)*.03;return[v,p,t,v+p+t]});
 $('coins').innerHTML=table(['Breakdown','5 g coin','10 g coin'],['Gold value','Packing','GST 3%','Total'].map((n,i)=>[n,inr(c[0][i]),inr(c[1][i])]));
-const g=+$('ig').value||0,k=$('ik').value,v=g*rate(k)/10;
-$('iout').innerHTML=table(['Breakdown',''],[['Rate per gram',inr(rate(k)/10)],['Grams',g],['<b>Value today</b>','<b>'+inr(v)+'</b>'],['If buying: GST 3%',inr(v*.03)],['If buying: total',inr(v*1.03)]])+'<p><small>When selling, a jeweller may pay less after purity checks and deductions. No packing or making charges are included here.</small></p>';
+const g=+$('ig').value||0,k=$('ik').value,typed=+$('br').value,r=(typed||rate(k))/10,d=Math.min(100,Math.max(0,+$('bd').value||0)),v=g*r;
+$('iout').innerHTML=table(['Breakdown',''],[[typed?'Buyback rate per gram':'Market rate per gram (estimate)',inr(r)],['Grams',g],['Gold value',inr(v)],['Deduction '+d+'%',inr(v*d/100)],['<b>You get if you sell</b>','<b>'+inr(v*(1-d/100))+'</b>']])+'<p><small>'+(typed?'Uses the buyback rate you typed.':'This is not a buyback price. Type your jeweller’s buyback rate for today to get a closer figure.')+' No GST is added when you sell.</small></p>';
 $('syd').innerHTML=table(['Size','ABC sells (you pay)','ABC buys (you get)'],[['10 g',both(ab(0)),both(ab(1))],['1 oz',both(ab(2)),both(ab(3))]]);
 const q=+$('sq').value||0,u=$('su').value,s=u=='oz'?ab(2):ab(0)/10,b=u=='oz'?ab(3):ab(1)/10;
 $('sout').innerHTML=table(['Breakdown','ABC selling price','You get if you sell'],[['Per '+u,both(s),both(b)],['Quantity',q+' '+u,q+' '+u],['GST','None','None'],['<b>Total</b>',both(s*q),both(b*q)]])+'<p><small>Grams use the 10 g bar rate and ounces use the 1 oz bar rate.</small></p>';
@@ -81,5 +81,5 @@ draw();
 }
 ids.forEach(i=>{try{const v=localStorage.getItem('gold-'+i);if(v!==null)$(i).value=v}catch(e){}
 $(i).oninput=()=>{try{localStorage.setItem('gold-'+i,$(i).value)}catch(e){}draw()}});
-$('go').onclick=update;draw();update();
+$('br').oninput=draw;$('ik').addEventListener('change',()=>{$('br').value='';draw()});$('go').onclick=update;draw();update();
 </script></body></html>
