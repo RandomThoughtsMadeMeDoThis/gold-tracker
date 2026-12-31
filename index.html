@@ -24,7 +24,7 @@ small,.m{color:var(--mute)}a{color:inherit}
 <p><small>Leave a box empty to use the estimate.</small></p></details>
 <details open><summary>24K coin price: 5 g and 10 g</summary><div class="wrap" id="coins"></div><p><small>3% GST is worked out on gold plus packing.</small></p></details>
 <details><summary>Value of my gold in India</summary>
-<label>Grams I hold<input id="ig" type="number" min="0" step="any" value="10"></label><label>Purity<select id="ik"><option>24</option><option selected>22</option><option>18</option></select></label><label>Jeweller’s buyback rate today (₹ per 10 g, this purity)<input id="br" type="number" min="0"></label><label>Deduction (%), if your jeweller takes one<input id="bd" type="number" min="0" max="100" step="any" placeholder="0"></label><div id="iout"></div></details>
+<label>Grams I hold<input id="ig" type="number" min="0" step="any" value="10"></label><label>Purity<select id="ik"><option>24</option><option selected>22</option><option>18</option></select></label><label>Jeweller’s buyback rate today (₹ per 10 g, this purity)<input id="br" type="number" min="0"></label><label>Deduction (%)<input id="bd" type="number" min="0" max="100" step="any" placeholder="5 for estimate, 0 with jeweller rate"></label><div id="iout"></div></details>
 <details><summary>Past Mumbai rates (₹ per 10 g)</summary><div class="wrap" id="mh"></div></details>
 
 <h2>Sydney, ABC Bullion</h2>
@@ -58,8 +58,8 @@ function draw(){
 $('bars').innerHTML=[24,22,18].map(k=>'<div class="bar">'+k+'K<b>'+inr(rate(k))+'</b></div>').join('');
 const c=[[5,300],[10,500]].map(([g,p])=>{const v=rate(24)*g/10,t=(v+p)*.03;return[v,p,t,v+p+t]});
 $('coins').innerHTML=table(['Breakdown','5 g coin','10 g coin'],['Gold value','Packing','GST 3%','Total'].map((n,i)=>[n,inr(c[0][i]),inr(c[1][i])]));
-const g=+$('ig').value||0,k=$('ik').value,typed=+$('br').value,r=(typed||rate(k))/10,d=Math.min(100,Math.max(0,+$('bd').value||0)),v=g*r;
-$('iout').innerHTML=table(['Breakdown',''],[[typed?'Buyback rate per gram':'Market rate per gram (estimate)',inr(r)],['Grams',g],['Gold value',inr(v)],['Deduction '+d+'%',inr(v*d/100)],['<b>You get if you sell</b>','<b>'+inr(v*(1-d/100))+'</b>']])+'<p><small>'+(typed?'Uses the buyback rate you typed.':'This is not a buyback price. Type your jeweller’s buyback rate for today to get a closer figure.')+' No GST is added when you sell.</small></p>';
+const g=+$('ig').value||0,k=$('ik').value,typed=+$('br').value,r=(typed||rate(k))/10,d=Math.min(100,Math.max(0,$('bd').value===''?(typed?0:5):+$('bd').value||0)),v=g*r,get=v*(1-d/100);
+$('iout').innerHTML=table(['Breakdown',''],[[typed?'Jeweller’s buyback rate per gram':'Market selling rate per gram',inr(r)],['Grams',g],['Gold value',inr(v)],['Deduction '+d+'%',inr(v-get)],['<b>'+(typed?'You get if you sell':'Estimated buyback: you get')+'</b>','<b>'+inr(get)+'</b>'],...(typed?[]:[['Possible range (80% to 95%)',inr(v*.8)+' to '+inr(v*.95)]])])+'<p><small>'+(typed?'Uses the buyback rate you typed.':'An estimate, not a quote. It assumes a 5% deduction unless you type another. Stones and making charges are not included.')+' No GST is added when you sell.</small></p>';
 $('syd').innerHTML=table(['Size','ABC sells (you pay)','ABC buys (you get)'],[['10 g',both(ab(0)),both(ab(1))],['1 oz',both(ab(2)),both(ab(3))]]);
 const q=+$('sq').value||0,u=$('su').value,s=u=='oz'?ab(2):ab(0)/10,b=u=='oz'?ab(3):ab(1)/10;
 $('sout').innerHTML=table(['Breakdown','ABC selling price','You get if you sell'],[['Per '+u,both(s),both(b)],['Quantity',q+' '+u,q+' '+u],['GST','None','None'],['<b>Total</b>',both(s*q),both(b*q)]])+'<p><small>Grams use the 10 g bar rate and ounces use the 1 oz bar rate.</small></p>';

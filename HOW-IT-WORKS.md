@@ -18,7 +18,7 @@ Rates you type in are used instead of the estimate. Clear the box to go back to 
 **Example at the saved rate, 10 g:** (₹1,25,290 + ₹500) + ₹3,774 = ₹1,29,564
 
 ## Value of your gold
-- **Mumbai (selling):** grams × your jeweller's buyback rate, less any deduction. Without a typed rate it uses the market rate estimate
+- **Mumbai (selling):** grams × your jeweller's buyback rate, less any deduction. Without a typed rate it estimates the buyback by taking 5% off the market rate (you can change this), and shows a possible range of 80% to 95%
 - **Sydney:** quantity × ABC rate. Grams use the 10 g bar rate and ounces use the 1 oz bar rate
 
 ## What does not update
